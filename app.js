@@ -1,3 +1,6 @@
+// ▼ 여기에 Apps Script에서 배포한 웹 앱 URL(.../exec)을 붙여넣으세요 ▼
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwvnrjqMxAsTu6VJNSZ6nQNvE3ryZmH8VQdP293xmVD-FZDK38T-nzS6Xr0aSElRm2cXg/exec";
+
 let currentChar = null;
 let currentFilter = "ALL";
 
@@ -43,7 +46,7 @@ function showHome() {
 }
 
 // [화면 2 & 3] 캐릭터 상세 열기
-function openDetail(charId) {
+async function openDetail(charId) {
   currentChar = CHARACTERS.find(c => c.id === charId);
   currentFilter = "ALL";
 
@@ -51,12 +54,10 @@ function openDetail(charId) {
   document.getElementById("detail-view").classList.remove("hidden");
   window.scrollTo({ top: 0, behavior: "smooth" });
 
-  // 필터 버튼 초기화
   document.querySelectorAll(".filter-btn").forEach((btn, idx) => {
     btn.classList.toggle("active", idx === 0);
   });
 
-  // 프로필 카드 렌더링 (왼쪽 상단 초상화 포함)
   const profileImgHtml = currentChar.image
     ? `<img src="${currentChar.image}" alt="${currentChar.name}" class="profile-portrait" onerror="this.style.display='none'">`
     : `<div class="profile-portrait-placeholder">🥊</div>`;
@@ -73,7 +74,7 @@ function openDetail(charId) {
   `;
 
   renderMoveTable();
-  renderCombos();
+  await renderCombos();
 }
 
 // 프레임 필터 설정
@@ -119,68 +120,91 @@ function renderMoveTable() {
   });
 }
 
-// localStorage에서 콤보 불러오기
-function getStoredCombos(charId) {
-  const key = `tekken8_combos_v2_${charId}`;
-  const saved = localStorage.getItem(key);
-  if (saved) return JSON.parse(saved);
-  
-  localStorage.setItem(key, JSON.stringify(currentChar.defaultCombos));
-  return currentChar.defaultCombos;
-}
-
-// 콤보 목록 렌더링
-function renderCombos() {
+// 구글 스프레드시트에서 공용 콤보 불러오기 (Read)
+async function renderCombos() {
   const list = document.getElementById("combo-list");
-  list.innerHTML = "";
-  const combos = getStoredCombos(currentChar.id);
+  list.innerHTML = `<p style="color:#9aa1b2;">구글 드라이브 DB에서 콤보 목록을 불러오는 중...</p>`;
 
-  if (combos.length === 0) {
-    list.innerHTML = `<p style="color:#9aa1b2;">등록된 콤보가 없습니다. 첫 콤보를 등록해보세요!</p>`;
-    return;
+  try {
+    const res = await fetch(SCRIPT_URL);
+    const allCombos = await res.json();
+    const sharedCombos = allCombos
+      .filter(c => c.charId === currentChar.id)
+      .reverse(); // 최신 등록순
+
+    list.innerHTML = "";
+
+    // 기본 추천 콤보 표시
+    currentChar.defaultCombos.forEach(c => {
+      const item = document.createElement("div");
+      item.className = "combo-item";
+      item.innerHTML = `
+        <div>
+          <div class="combo-starter">[기본 추천] 시동기: ${c.starter}</div>
+          <div class="combo-route">${c.route}</div>
+          <div class="combo-info">대미지: <strong>${c.damage}</strong> · 작성자: ${c.author}</div>
+        </div>
+      `;
+      list.appendChild(item);
+    });
+
+    // 구글 시트에 저장된 공용 콤보 표시
+    sharedCombos.forEach(c => {
+      const item = document.createElement("div");
+      item.className = "combo-item";
+      item.innerHTML = `
+        <div>
+          <div class="combo-starter">시동기: ${c.starter}</div>
+          <div class="combo-route">${c.route}</div>
+          <div class="combo-info">대미지: <strong>${c.damage}</strong> · 작성자: ${c.author}</div>
+        </div>
+        <button class="delete-btn" onclick="deleteCombo('${c.id}')">삭제</button>
+      `;
+      list.appendChild(item);
+    });
+  } catch (err) {
+    console.error("구글 시트 연동 오류:", err);
+    list.innerHTML = `<p style="color:#ff595e;">구글 시트 연결에 실패했습니다. SCRIPT_URL과 배포 권한(모든 사용자)을 확인해주세요.</p>`;
   }
-
-  combos.forEach(c => {
-    const item = document.createElement("div");
-    item.className = "combo-item";
-    item.innerHTML = `
-      <div>
-        <div class="combo-starter">시동기: ${c.starter}</div>
-        <div class="combo-route">${c.route}</div>
-        <div class="combo-info">대미지: <strong>${c.damage}</strong> · 작성자: ${c.author}</div>
-      </div>
-      <button class="delete-btn" onclick="deleteCombo(${c.id})">삭제</button>
-    `;
-    list.appendChild(item);
-  });
 }
 
-// 새 콤보 등록 (Create)
-function addCombo(e) {
+// 새 공용 콤보 등록 (Create)
+async function addCombo(e) {
   e.preventDefault();
-  const starter = document.getElementById("combo-starter").value.trim();
-  const route = document.getElementById("combo-route").value.trim();
-  const damage = document.getElementById("combo-damage").value.trim();
-  const author = document.getElementById("combo-author").value.trim();
+  const btn = e.target.querySelector(".submit-btn");
+  btn.disabled = true;
+  btn.textContent = "시트에 저장 중...";
 
-  const combos = getStoredCombos(currentChar.id);
-  combos.unshift({
-    id: Date.now(),
-    starter,
-    route,
-    damage,
-    author
-  });
+  const payload = {
+    action: "add",
+    id: String(Date.now()),
+    charId: currentChar.id,
+    starter: document.getElementById("combo-starter").value.trim(),
+    route: document.getElementById("combo-route").value.trim(),
+    damage: document.getElementById("combo-damage").value.trim(),
+    author: document.getElementById("combo-author").value.trim()
+  };
 
-  localStorage.setItem(`tekken8_combos_v2_${currentChar.id}`, JSON.stringify(combos));
-  document.getElementById("combo-form").reset();
-  renderCombos();
+  try {
+    await fetch(SCRIPT_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload)
+    });
+    document.getElementById("combo-form").reset();
+    await renderCombos();
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "콤보 등록하기";
+  }
 }
 
-// 콤보 삭제 (Delete)
-function deleteCombo(comboId) {
-  let combos = getStoredCombos(currentChar.id);
-  combos = combos.filter(c => c.id !== comboId);
-  localStorage.setItem(`tekken8_combos_v2_${currentChar.id}`, JSON.stringify(combos));
-  renderCombos();
+// 공용 콤보 삭제 (Delete)
+async function deleteCombo(comboId) {
+  await fetch(SCRIPT_URL, {
+    method: "POST",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify({ action: "delete", id: comboId })
+  });
+  await renderCombos();
 }
