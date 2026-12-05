@@ -79,9 +79,9 @@ th { background: #12151c; color: #9aa1b2; font-weight: 600; }
 /* 왼쪽 고정 공식 홈페이지 배너 */
 .left-official-banner {
   position: fixed;
-  left: 24px;
+  left: 36px;       /* 기존 24px -> 왼쪽 여백 조금 더 줌 */
   top: 110px;
-  width: 170px;
+  width: 240px;     /* 기존 170px -> 시원하게 240px로 확대 */
   z-index: 90;
   border-radius: 12px;
   overflow: hidden;
