@@ -5,6 +5,7 @@ const CHARACTERS = [
     image: "images/feng-wei.jpg",
     style: "중국권법",
     difficulty: "중급",
+    tag: "회피 · 파해형 올라운더",
     summary: "강력한 근접 개싸움과 허보 회피, 다양한 하단 이지선다를 갖춘 올라운더",
     ready: true,
     moves: [
@@ -35,6 +36,7 @@ const CHARACTERS = [
     image: "images/kazuya-mishima.jpg",
     style: "미시마류 가라테",
     difficulty: "상급",
+    tag: "초풍신권 · 웨이브 이지선다",
     summary: "초풍신권과 나락선풍을 앞세운 폭발적인 기상 이지선다와 딜캐의 정점",
     ready: true,
     moves: [
@@ -65,6 +67,7 @@ const CHARACTERS = [
     image: "images/kunimitsu.jpg",
     style: "만자 인술",
     difficulty: "중급",
+    tag: "DLC · 고속 기동 닌자",
     summary: "빠른 기동성과 변칙적인 인술, 앉은자세·뒤자세 이지선다로 상대를 교란하는 스피드형 캐릭터",
     ready: true,
     moves: [
@@ -95,6 +98,7 @@ const CHARACTERS = [
     image: "images/jin-kazama.jpg",
     style: "가라테",
     difficulty: "중급",
+    tag: "밸런스 · 전신 파해",
     summary: "완벽한 기본기 밸런스와 전심·파고들기 심리로 모든 거리를 지배하는 올라운더",
     ready: true,
     moves: [
@@ -125,6 +129,7 @@ const CHARACTERS = [
     image: "images/paul-phoenix.jpg",
     style: "유도 기반 종합격투기",
     difficulty: "초급",
+    tag: "한방 화력 · 붕권 압박",
     summary: "붕권과 용왕벽력장의 한 방 파괴력으로 상대를 압도하는 파워형 인파이터",
     ready: true,
     moves: [
@@ -155,6 +160,7 @@ const CHARACTERS = [
     image: "images/yoshimitsu.jpg",
     style: "만자 인술",
     difficulty: "상급",
+    tag: "변칙 트릭스터 · 6F 섬광",
     summary: "6~8F 발동의 요블레이드와 4종 특수자세, 가불기로 상대를 농락하는 변칙 트릭스터",
     ready: true,
     moves: [

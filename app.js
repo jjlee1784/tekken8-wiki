@@ -28,7 +28,7 @@ function renderCharacterGrid() {
     card.innerHTML = `
       ${imgHtml}
       <div class="char-card-body">
-        <span class="char-badge">주력기 ${char.moves.length}종 구축 완료</span>
+        <span class="char-badge">${char.tag || char.style}</span>
         <h3>${char.name}</h3>
         <p>격투 스타일: ${char.style} · 난이도: ${char.difficulty}</p>
         <p style="margin-top:8px;">${char.summary}</p>
