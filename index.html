@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TEKKEN 8 WIKI - 프레임 & 콤보 아카이브</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="logo" onclick="showHome()">⚡ TEKKEN 8 WIKI</div>
+    <nav>
+      <button onclick="showHome()" class="nav-btn">캐릭터 목록</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- [화면 1] 홈 화면: 캐릭터 선택 그리드 & 검색 -->
+    <section id="home-view">
+      <div class="hero-box">
+        <h1>철권 8 프레임 데이터 & 콤보 위키</h1>
+        <p>캐릭터를 선택하여 핵심 주력기 프레임과 유저 추천 콤보를 확인하세요.</p>
+        <input type="text" id="char-search" placeholder="캐릭터 이름 검색 (예: 펭, 카즈야, 쿠니미츠, 진, 폴, 요시미츠)..." oninput="renderCharacterGrid()">
+      </div>
+
+      <h2 class="section-title">캐릭터 로스터 (6종 구축 완료)</h2>
+      <div id="character-grid" class="char-grid"></div>
+    </section>
+
+    <!-- [화면 2 & 3] 캐릭터 상세: 프레임 데이터 표 + 유저 콤보 게시판 -->
+    <section id="detail-view" class="hidden">
+      <button class="back-btn" onclick="showHome()">← 캐릭터 목록으로 돌아가기</button>
+      
+      <div id="char-profile" class="profile-card"></div>
+
+      <!-- 프레임 데이터 섹션 -->
+      <div class="panel">
+        <div class="panel-header">
+          <h2>📊 핵심 주력기 프레임 데이터</h2>
+          <div class="filter-group">
+            <button class="filter-btn active" onclick="setMoveFilter('ALL', this)">전체</button>
+            <button class="filter-btn" onclick="setMoveFilter('상단', this)">상단</button>
+            <button class="filter-btn" onclick="setMoveFilter('중단', this)">중단</button>
+            <button class="filter-btn" onclick="setMoveFilter('하단', this)">하단</button>
+            <button class="filter-btn" onclick="setMoveFilter('PUNISH', this)">딜캐용(-10F 이하)</button>
+            <button class="filter-btn" onclick="setMoveFilter('HOMING', this)">호밍기</button>
+          </div>
+        </div>
+
+        <!-- 커맨드 표기법 범례 -->
+        <div class="legend-box">
+          <span class="legend-title">🎮 커맨드 표기법:</span>
+          <span><b>LP</b> 왼손</span>
+          <span><b>RP</b> 오른손</span>
+          <span><b>LK</b> 왼발</span>
+          <span><b>RK</b> 오른발</span>
+          <span><b>AP</b> 양손(LP+RP)</span>
+          <span><b>AK</b> 양발(LK+RK)</span>
+          <span><b>AL</b> 왼손+왼발</span>
+          <span><b>AR</b> 오른손+오른발</span>
+          <span><b>1~9</b> 숫자패드 방향</span>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>기술명</th>
+                <th>커맨드</th>
+                <th>판정</th>
+                <th>발동</th>
+                <th>가드</th>
+                <th>히트</th>
+                <th>비고</th>
+              </tr>
+            </thead>
+            <tbody id="move-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 유저 콤보 & 공략 게시판 (CRUD) -->
+      <div class="panel">
+        <h2>🔥 유저 콤보 & 공략 게시판</h2>
+        <form id="combo-form" class="combo-form" onsubmit="addCombo(event)">
+          <input type="text" id="combo-starter" placeholder="시동기 (예: 컷킥 9RK, 초풍신권, 왼어퍼)" required>
+          <input type="text" id="combo-route" placeholder="콤보 루트 (예: 9RK - 4LP - 2RP~LP - 토네이도 - 마무리)" required>
+          <div class="form-row">
+            <input type="number" id="combo-damage" placeholder="대미지 (예: 72)" required>
+            <input type="text" id="combo-author" placeholder="작성자 닉네임" required>
+            <button type="submit" class="submit-btn">콤보 등록하기</button>
+          </div>
+        </form>
+        <div id="combo-list" class="combo-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

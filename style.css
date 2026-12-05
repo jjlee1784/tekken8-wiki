@@ -1,0 +1,78 @@
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Pretendard', -apple-system, sans-serif; }
+body { background-color: #0f1115; color: #e6e8ec; line-height: 1.5; }
+.hidden { display: none !important; }
+
+/* 상단 네비게이션 */
+.navbar { display: flex; justify-content: space-between; align-items: center; padding: 16px 32px; background: #161920; border-bottom: 1px solid #2a2f3a; position: sticky; top: 0; z-index: 10; }
+.logo { font-size: 1.3rem; font-weight: 800; color: #ff3b5c; cursor: pointer; letter-spacing: 0.5px; }
+.nav-btn { background: #232834; color: #fff; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer; font-weight: 600; }
+.nav-btn:hover { background: #ff3b5c; }
+
+.container { max-width: 1100px; margin: 0 auto; padding: 32px 20px; }
+
+/* 홈 화면 */
+.hero-box { text-align: center; background: linear-gradient(135deg, #1b1f29, #14171f); padding: 40px 20px; border-radius: 12px; border: 1px solid #2a2f3a; margin-bottom: 32px; }
+.hero-box h1 { font-size: 2rem; margin-bottom: 8px; color: #fff; }
+.hero-box p { color: #9aa1b2; margin-bottom: 20px; }
+#char-search { width: 100%; max-width: 520px; padding: 12px 16px; border-radius: 8px; border: 1px solid #383f4e; background: #0f1115; color: #fff; font-size: 1rem; }
+
+.section-title { font-size: 1.25rem; margin-bottom: 16px; color: #fff; }
+.char-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+.char-card { background: #181c24; border: 1px solid #2a2f3a; border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; cursor: pointer; transition: transform 0.15s, border-color 0.15s; }
+.char-card:hover { transform: translateY(-4px); border-color: #ff3b5c; }
+.char-thumb { width: 100%; height: 220px; object-fit: cover; object-position: top center; border-bottom: 1px solid #2a2f3a; background: #12151c; }
+.char-thumb-placeholder { width: 100%; height: 220px; display: flex; align-items: center; justify-content: center; font-size: 3rem; background: #12151c; border-bottom: 1px solid #2a2f3a; color: #383f4e; }
+.char-card-body { padding: 18px; }
+.char-badge { display: inline-block; font-size: 0.75rem; padding: 3px 8px; border-radius: 4px; background: #ff3b5c22; color: #ff3b5c; font-weight: 700; margin-bottom: 8px; }
+.char-card h3 { font-size: 1.25rem; margin-bottom: 6px; color: #fff; }
+.char-card p { font-size: 0.9rem; color: #9aa1b2; }
+
+/* 상세 화면 */
+.back-btn { background: transparent; color: #9aa1b2; border: 1px solid #2a2f3a; padding: 8px 14px; border-radius: 6px; cursor: pointer; margin-bottom: 20px; }
+.back-btn:hover { color: #fff; border-color: #fff; }
+
+.profile-card { background: #181c24; border: 1px solid #2a2f3a; border-radius: 12px; padding: 24px; margin-bottom: 24px; }
+.profile-left { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
+.profile-portrait { width: 120px; height: 120px; border-radius: 12px; object-fit: cover; object-position: top center; border: 2px solid #ff3b5c; background: #12151c; flex-shrink: 0; }
+.profile-portrait-placeholder { width: 120px; height: 120px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; background: #12151c; border: 2px solid #2a2f3a; flex-shrink: 0; }
+.profile-card h1 { font-size: 1.8rem; color: #fff; }
+.profile-meta { color: #9aa1b2; font-size: 0.95rem; margin-top: 4px; }
+
+.panel { background: #181c24; border: 1px solid #2a2f3a; border-radius: 12px; padding: 24px; margin-bottom: 24px; }
+.panel-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
+.panel h2 { font-size: 1.25rem; }
+
+.filter-group { display: flex; gap: 8px; flex-wrap: wrap; }
+.filter-btn { background: #232834; color: #cbd2e0; border: none; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 0.85rem; }
+.filter-btn.active, .filter-btn:hover { background: #ff3b5c; color: #fff; font-weight: 600; }
+
+/* 커맨드 표기법 범례 배너 */
+.legend-box { display: flex; flex-wrap: wrap; gap: 10px 16px; background: #12151c; border: 1px solid #2a2f3a; border-radius: 8px; padding: 10px 14px; margin-bottom: 14px; font-size: 0.84rem; color: #9aa1b2; align-items: center; }
+.legend-title { color: #fff; font-weight: 700; }
+.legend-box b { color: #ffd166; font-family: monospace; font-size: 0.9rem; }
+
+/* 테이블 */
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.92rem; }
+th, td { padding: 12px; border-bottom: 1px solid #2a2f3a; }
+th { background: #12151c; color: #9aa1b2; font-weight: 600; }
+.cmd-badge { background: #262c3a; padding: 3px 8px; border-radius: 4px; font-family: monospace; font-weight: 700; color: #ffd166; white-space: nowrap; }
+.plus { color: #4cc9f0; font-weight: 700; }
+.minus-safe { color: #a8dadc; }
+.minus-punish { color: #ff595e; font-weight: 700; }
+
+/* 콤보 CRUD */
+.combo-form { display: flex; flex-direction: column; gap: 10px; background: #12151c; padding: 16px; border-radius: 8px; margin: 16px 0; }
+.combo-form input { padding: 10px 12px; border-radius: 6px; border: 1px solid #2a2f3a; background: #181c24; color: #fff; }
+.form-row { display: flex; gap: 10px; flex-wrap: wrap; }
+.form-row input { flex: 1; min-width: 140px; }
+.submit-btn { background: #ff3b5c; color: #fff; border: none; padding: 10px 20px; border-radius: 6px; font-weight: 700; cursor: pointer; }
+.submit-btn:hover { background: #e02e4d; }
+
+.combo-list { display: flex; flex-direction: column; gap: 12px; }
+.combo-item { background: #12151c; border: 1px solid #2a2f3a; border-radius: 8px; padding: 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.combo-starter { font-weight: 700; color: #ff3b5c; font-size: 0.95rem; }
+.combo-route { font-size: 1.05rem; margin: 6px 0; font-weight: 600; color: #fff; }
+.combo-info { font-size: 0.85rem; color: #9aa1b2; }
+.delete-btn { background: #2a2f3a; color: #ff595e; border: none; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 0.85rem; flex-shrink: 0; }
+.delete-btn:hover { background: #ff595e; color: #fff; }
